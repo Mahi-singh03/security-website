@@ -1,0 +1,30 @@
+# GitHub Pages configuration for Ontario Security Protection
+# This ensures proper Jekyll processing and routing
+
+# Site settings
+title: Ontario Security Protection
+description: Professional Security Solutions Across Canada
+url: https://mahi-singh03.github.io/security-website
+baseurl: /security-website
+
+# Build settings
+theme: null
+plugins:
+  - jekyll-feed
+
+# Exclude files from Jekyll processing
+exclude:
+  - .github
+  - .git
+  - .gitignore
+  - README.md
+  - package.json
+  - node_modules
+
+# Markdown settings
+markdown: kramdown
+permalink: /:categories/:year/:month/:day/:title:output_ext
+
+# Future settings
+future: true
+show_drafts: false
