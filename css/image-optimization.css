@@ -1,0 +1,68 @@
+/* Image Loading Optimization Enhancements */
+
+/* 1. Add fallback colors and prevent layout shift */
+.hero,
+.about-hero,
+.careers-banner,
+.services-banner,
+.contact-banner {
+  background-color: #222;
+  background-attachment: fixed;
+  will-change: background-image;
+}
+
+/* 2. Optimize background image delivery */
+img {
+  object-fit: contain;
+  display: block;
+}
+
+/* 3. Prevent cumulative layout shift */
+img {
+  width: auto;
+  height: auto;
+}
+
+/* 4. Add fade-in effect while images load */
+img {
+  opacity: 0;
+  animation: fadeInImage 0.6s ease-in-out forwards;
+}
+
+@keyframes fadeInImage {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 5. Optimize logo loading */
+.logo {
+  contain: layout style paint;
+  width: auto;
+  height: 100px;
+  aspect-ratio: auto / 100px;
+}
+
+/* 6. Use font-display for faster text rendering (system fonts) */
+/* Note: Segoe UI is system font, no @font-face needed */
+
+/* 7. Optimize background images for mobile */
+@media (max-width: 768px) {
+  .hero,
+  .about-hero,
+  .careers-banner,
+  .services-banner,
+  .contact-banner {
+    background-size: auto;
+    background-attachment: scroll;
+  }
+}
+
+/* 8. Use content-visibility to speed up rendering */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
